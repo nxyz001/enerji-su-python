@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+venv/
+enerji_su.db
+enerji_su.db-shm
+enerji_su.db-wal
+*.log

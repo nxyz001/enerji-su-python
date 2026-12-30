@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ev Enerji & Su — Liquid Bubble Deneyimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="/static/vendor/d3.min.js"></script>
+  <script src="/static/vendor/topojson-client.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Antigravity Etkileşimli Manyetik Parçacık Arka Planı -->
+  <canvas id="antigravity-canvas" aria-hidden="true"></canvas>
+
+  <!-- TEK ALT MENÜ (tüm ekran boyutlarında aynı): 4 ana bölüm + Daha Fazla -->
+  <nav aria-label="Ana Gezinme" class="main-dock">
+    <button type="button" data-tab="overview" aria-selected="true" class="dock-bubble-btn tab-btn" title="Evim — fatura özeti"><i data-lucide="home" class="w-5 h-5"></i><span>Evim</span></button>
+    <button type="button" data-tab="consumption" aria-selected="false" class="dock-bubble-btn tab-btn" title="Sayaç okumaları ve faturalar"><i data-lucide="receipt" class="w-5 h-5"></i><span>Sayaç</span></button>
+    <button type="button" data-tab="scenarios" aria-selected="false" class="dock-bubble-btn tab-btn" title="Tasarruf simülatörü"><i data-lucide="wallet" class="w-5 h-5"></i><span>Tasarruf</span></button>
+    <button type="button" data-tab="games" aria-selected="false" class="dock-bubble-btn tab-btn" title="Oyunlar ve Yeşil Vadi bahçesi"><i data-lucide="trees" class="w-5 h-5"></i><span>Oyunlar</span></button>
+    <div class="dock-more">
+      <button id="dock-more-btn" type="button" aria-selected="false" aria-haspopup="true" aria-expanded="false" class="dock-bubble-btn" title="Diğer bölümler"><i data-lucide="layout-grid" class="w-5 h-5"></i><span>Daha Fazla</span></button>
+      <div id="dock-more-menu" class="dock-more-menu hidden" role="menu">
+        <button type="button" role="menuitem" data-tab="appliances" class="more-item tab-btn"><i data-lucide="plug" class="w-4 h-4"></i><span><strong>Cihazlarım</strong><small>Hangi cihaz ne kadar harcıyor?</small></span></button>
+        <button type="button" role="menuitem" data-tab="tariffs" class="more-item tab-btn"><i data-lucide="sliders" class="w-4 h-4"></i><span><strong>Tarifeler</strong><small>Elektrik ve su birim fiyatları</small></span></button>
+        <button type="button" role="menuitem" data-tab="comparison" class="more-item tab-btn"><i data-lucide="globe" class="w-4 h-4"></i><span><strong>Dünya Atlası</strong><small>Faturanı başka ülkelerle kıyasla</small></span></button>
+        <button type="button" role="menuitem" data-tab="settings" class="more-item tab-btn"><i data-lucide="settings" class="w-4 h-4"></i><span><strong>Hesap &amp; Ayarlar</strong><small>Üyelik, giriş, veri yönetimi</small></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-layer flex-1 flex flex-col">
+    <!-- Üst Baloncuk Başlık & Instagram Stories Şeridi -->
+    <header class="pt-4 pb-2">
+      <div class="main-stage space-y-3">
+        <!-- Kompakt Liquid Glass Üst Kapsül -->
+        <div class="liquid-glass px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div id="header-brand-home" role="button" tabindex="0" aria-label="Evim özetine git" class="flex items-center gap-2.5 cursor-pointer select-none hover:opacity-90 transition">
+            <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#ff9f43] via-[#6b6ff8] to-[#249ef8] text-white inline-flex items-center justify-center shadow-md">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="font-editorial text-lg sm:text-xl text-[#121622] leading-none">Ev Enerji & Su</h1>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#3b82f6]/10 text-[#2563eb] text-[10px] font-extrabold">Python • SQLite</span>
+              </div>
+              <p class="text-[11px] text-[#5b6476] mt-0.5">Tek Hane (Türkiye) • Elektrik (kWh) & Su (m³)</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Durum rozetleri: Misafir & Demo (eski geniş uyarı şeritlerinin yerine) -->
+            <details id="guest-warning-banner" class="header-more status-chip status-guest hidden">
+              <summary title="Misafir modundasın">
+                <span class="status-dot"></span>Misafir
+              </summary>
+              <div class="header-more-menu status-pop">
+                <div class="status-pop-title">👤 Misafir olarak geziniyorsun</div>
+                <p>Fatura verilerin ve çiftlik ilerlemen <b>sayfayı kapatınca silinir</b>. Kalıcı olarak saklamak için ücretsiz hesap oluştur.</p>
+                <button id="btn-guest-register" type="button" class="status-pop-btn is-rose">Hesap Oluştur &amp; Verilerimi Koru</button>
+              </div>
+            </details>
+            <details id="demo-banner" class="header-more status-chip status-demo hidden">
+              <summary title="Örnek veriler yüklü">
+                <span class="status-dot"></span>Demo
+              </summary>
+              <div class="header-more-menu status-pop">
+                <div class="status-pop-title">🧪 Örnek veriler yüklü</div>
+                <p>Gördüğün faturalar deneme amaçlıdır, gerçek resmî tarife değildir. İstediğin an temizleyip kendi verilerini girebilirsin.</p>
+                <button id="btn-clear-demo" type="button" class="status-pop-btn">Örnekleri Temizle</button>
+              </div>
+            </details>
+            <button id="header-account-pill" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white/90 border border-white text-[#121622] hover:bg-white shadow-xs transition" title="Hesap ve Giriş Seçenekleri">
+              <i data-lucide="user-check" class="w-3.5 h-3.5 text-[#2563eb]"></i>
+              <span id="header-account-text">Giriş Yap</span>
+            </button>
+            <button id="header-wallet-pill" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-white bg-gradient-to-r from-[#7c5cff] to-[#2b86ff] shadow-sm hover:opacity-95 transition">
+              <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+              <span id="header-points-text">140 EP</span>
+            </button>
+            <details class="header-more">
+              <summary class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-white/85 border border-white text-[#121622] hover:bg-white shadow-xs transition cursor-pointer" title="Veri dışa/içe aktarma">
+                <i data-lucide="database" class="w-3.5 h-3.5"></i>
+                <span>Veri</span>
+              </summary>
+              <div class="header-more-menu">
+                <a id="export-csv-link" href="/api/export/csv"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i>Tabloyu indir (CSV)</a>
+                <a id="export-json-link" href="/api/export/json"><i data-lucide="download" class="w-4 h-4"></i>Yedeği indir (JSON)</a>
+                <label class="cursor-pointer"><i data-lucide="upload" class="w-4 h-4"></i>Yedekten geri yükle
+                  <input id="input-import-json" type="file" accept="application/json,.json" class="sr-only" />
+                </label>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div id="user-data-banner" class="hidden px-5 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-white flex flex-wrap items-center justify-between gap-2 text-xs text-[#5b6476]">
+          <span>Verileriniz yerel SQLite veritabanında (<code class="font-bold text-[#121622]">enerji_su.db</code>) saklanır.</span>
+          <button id="btn-load-demo" type="button" class="underline font-bold text-[#2563eb] hover:text-[#121622]">Örnek (Demo) Veriyi Geri Yükle</button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Ana İçerik Sahnesi -->
+    <main class="flex-1 main-stage w-full py-4">
+      <section id="panel-overview" role="tabpanel" class="space-y-6 panel-animate-up"></section>
+      <section id="panel-consumption" role="tabpanel" class="hidden space-y-6 panel-animate-up"></section>
+      <section id="panel-tariffs" role="tabpanel" class="hidden space-y-6 panel-animate-up"></section>
+      <section id="panel-comparison" role="tabpanel" class="hidden space-y-6 panel-animate-up"></section>
+      <section id="panel-appliances" role="tabpanel" class="hidden space-y-6 panel-animate-up"></section>
+      <section id="panel-scenarios" role="tabpanel" class="hidden space-y-6 panel-animate-up"></section>
+      <section id="panel-games" role="tabpanel" class="hidden space-y-6 panel-animate-up"></section>
+      <section id="panel-settings" role="tabpanel" class="hidden space-y-6 panel-animate-up"></section>
+    </main>
+
+    <footer class="main-stage w-full py-6">
+      <div class="liquid-glass px-6 py-3.5 text-xs text-[#5b6476] flex flex-wrap items-center justify-between gap-2">
+        <span>Yerel Python + SQLite • Resmî tarife entegrasyonu yoktur; tarife değerleri kullanıcı tarafından girilir.</span>
+        <span>1 kWh = 3,6 MJ • 1 m³ = 1000 L • Harita: Natural Earth (Çevrimdışı)</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Instagram Story & Mini Oyun / Kredi Baloncuk Modalı -->
+  <div id="story-modal" class="story-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Hikaye ve Mini Oyun Penceresi">
+    <div id="story-modal-card" class="story-modal-card p-6 space-y-4"></div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm" aria-live="polite"></div>
+
+  <script src="/static/antigravity_bg.js"></script>
+  <script src="/static/games.js"></script>
+  <script src="/static/eco_arcade.js"></script>
+  <script src="/static/floorplan.js"></script>
+  <script src="/static/auth_pads.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

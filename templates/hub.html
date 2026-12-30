@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ev Enerji &amp; Su — Sakin Başlangıç</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/static/hub.css" />
+</head>
+<body>
+  <!-- Sakin Pastel Galeri Arka Planı & Paralaks Işık Küreleri -->
+  <div class="hub-ambient" aria-hidden="true">
+    <div class="aura-orb aura-orb-1"></div>
+    <div class="aura-orb aura-orb-2"></div>
+    <div class="aura-orb aura-orb-3"></div>
+  </div>
+
+  <main class="hub-shell">
+    <!-- SOL KOLON: Dokunsal, Çerçevesiz Yuvarlak Kapsül Baloncuklar -->
+    <section class="hub-left" aria-label="Hızlı Erişim ve Hesap Baloncukları">
+      <header class="hub-brand-pill">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" fill="url(#hubBrandGrad)" />
+            <path d="M19.5 9.5L13 19h5.2l-1.7 7.5L23 17h-5.2l1.7-7.5z" fill="#fff" stroke="#fff" stroke-width="0.6" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="hubBrandGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f59e0b" />
+                <stop offset="0.52" stop-color="#6366f1" />
+                <stop offset="1" stop-color="#22c55e" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>Ev Enerji &amp; Su</h1>
+          <p>Sakin fatura, oda &amp; tasarruf rehberi</p>
+        </div>
+        <span id="hub-top-ep" class="ep-pill">⚡ 0 EP</span>
+      </header>
+
+      <!-- 1. GİRİŞ YAP -->
+      <button id="toggle-auth-btn" type="button" class="hub-pill-card hub-pill-blue">
+        <span class="trigger-icon trigger-icon-blue">👋</span>
+        <span class="trigger-text">
+          <strong id="auth-bubble-title">Giriş Yap</strong>
+          <small id="auth-bubble-sub">E-posta veya telefon ve şifrenle giriş yap</small>
+        </span>
+        <span id="auth-bubble-badge" class="soft-chip">Aç</span>
+      </button>
+
+      <!-- 2. KAYIT OL -->
+      <button id="toggle-reg-btn" type="button" class="hub-pill-card hub-pill-mint">
+        <span class="trigger-icon trigger-icon-mint">✨</span>
+        <span class="trigger-text">
+          <strong>Kayıt Ol</strong>
+          <small>Sadece 3 adımda verilerini güvenle sakla</small>
+        </span>
+        <span class="soft-chip">3 Adım</span>
+      </button>
+
+      <!-- 3. MİSAFİR OLARAK DEVAM ET -->
+      <button id="btn-guest-enter" type="button" class="hub-pill-card hub-pill-peach">
+        <span class="trigger-icon trigger-icon-peach">🌿</span>
+        <span class="trigger-text">
+          <strong>Misafir Olarak Devam Et</strong>
+          <small>Kayıt olmadan tek dokunuşla fatura panosunu dene</small>
+        </span>
+        <span id="guest-chip" class="soft-chip">Anında</span>
+      </button>
+
+      <!-- 4. ÜCRETLİ ÜYELİKLER -->
+      <button id="toggle-memberships-btn" type="button" class="hub-pill-card hub-pill-lavender">
+        <span class="trigger-icon trigger-icon-lavender">👑</span>
+        <span class="trigger-text">
+          <strong>Ücretli Üyelikler</strong>
+          <small id="membership-summary-sub">Haftalık Plus &amp; Aylık Pro • Oyun EP’si ile ücretsiz aç</small>
+        </span>
+        <span id="membership-active-chip" class="soft-chip">Planlar</span>
+      </button>
+
+      <!-- 5. OYUNLARIMIZ -->
+      <button id="toggle-games-btn" type="button" class="hub-pill-card hub-pill-sun">
+        <span class="trigger-icon trigger-icon-sun">🎮</span>
+        <span class="trigger-text">
+          <strong>Oyunlar &amp; Yeşil Vadi</strong>
+          <small>Oyna, EP kazan — her 300 EP'de senin adına bir fidan dikilsin</small>
+        </span>
+        <span id="games-tree-chip" class="soft-chip">🌳 0 ağaç</span>
+      </button>
+    </section>
+
+    <!-- SAĞ / AÇIK GALERİ ALANI: Sakin Boşluk, Botanik Çizgi Sanatı & Canlı Mini Önizlemeler -->
+    <section id="hub-gallery" class="hub-right" aria-label="Sakin Enerji ve Oyun Önizleme Galerisi">
+      <!-- Zarif Paralaks Botanik & Enerji Geometrik SVG -->
+      <div class="gallery-lineart parallax-layer" data-depth="14" aria-hidden="true">
+        <svg viewBox="0 0 640 620" fill="none" class="lineart-svg">
+          <circle cx="330" cy="290" r="220" stroke="rgba(99,102,241,0.12)" stroke-width="1.4" stroke-dasharray="6 10" />
+          <circle cx="330" cy="290" r="154" stroke="rgba(34,197,94,0.16)" stroke-width="1.2" />
+          <circle cx="330" cy="290" r="88" stroke="rgba(245,158,11,0.18)" stroke-width="1.2" />
+          <path d="M240 160 C 275 190, 285 240, 255 280 C 225 245, 220 195, 240 160 Z" stroke="rgba(22,163,74,0.28)" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M435 370 C 465 340, 505 345, 520 385 C 480 400, 445 395, 435 370 Z" stroke="rgba(59,130,246,0.26)" stroke-width="1.5" stroke-linejoin="round" />
+          <circle cx="390" cy="320" r="5" fill="#818cf8" opacity="0.45" />
+          <circle cx="240" cy="160" r="4" fill="#34d399" opacity="0.55" />
+          <circle cx="490" cy="215" r="4.5" fill="#fbbf24" opacity="0.55" />
+          <defs>
+            <linearGradient id="lineGrad" x1="120" y1="420" x2="580" y2="140" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#34d399" stop-opacity="0.35" />
+              <stop offset="0.5" stop-color="#60a5fa" stop-opacity="0.35" />
+              <stop offset="1" stop-color="#f59e0b" stop-opacity="0.35" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Asimetrik Galeri Mini Pencereleri (Bol Nefes Alan Boşluk İle) -->
+      <div class="gallery-stage">
+        <!-- 1. Evin Bu Ayı — canlı özet kartı (verilerden doldurulur) -->
+        <a href="/panel" id="home-pulse" class="gallery-window gallery-window-energy parallax-layer pulse-card" data-depth="10" title="Panoyu aç">
+          <div class="pulse-top">
+            <div class="gw-pill-tag">⚡ <span id="pulse-month">Bu Ay</span></div>
+            <span id="pulse-due" class="pulse-chip"></span>
+          </div>
+          <div class="pulse-total-row">
+            <div>
+              <div class="pulse-label">Bu ayın faturası</div>
+              <div id="pulse-total" class="pulse-total">—</div>
+            </div>
+            <span id="pulse-paid" class="pulse-chip"></span>
+          </div>
+          <div class="pulse-meters">
+            <div class="pulse-meter">
+              <div class="pulse-meter-head"><span>⚡ <b id="pulse-e-val">—</b></span><span id="pulse-e-mom" class="pulse-delta"></span></div>
+              <div class="pulse-bar"><i id="pulse-e-bar"></i></div>
+              <small id="pulse-e-goal"></small>
+            </div>
+            <div class="pulse-meter">
+              <div class="pulse-meter-head"><span>💧 <b id="pulse-w-val">—</b></span><span id="pulse-w-mom" class="pulse-delta"></span></div>
+              <div class="pulse-bar is-water"><i id="pulse-w-bar"></i></div>
+              <small id="pulse-w-goal"></small>
+            </div>
+          </div>
+          <div id="pulse-spark" class="pulse-spark" aria-label="Son aylar elektrik tüketimi"></div>
+          <div id="pulse-tip" class="pulse-tip">Verilerin yükleniyor…</div>
+        </a>
+
+        <!-- 2. Yeşil Vadi — Canlı Ağaç Bahçesi Önizlemesi -->
+        <button type="button" id="gallery-garden-preview" class="gallery-window gallery-window-garden parallax-layer" data-depth="18" title="Yeşil Vadi bahçesini ve oyunları aç">
+          <div class="gw-pill-tag gw-tag-mint">🌳 Yeşil Vadi</div>
+          <div id="hub-garden-mini" class="gallery-garden-scene" aria-hidden="true"></div>
+          <span class="gw-caption"><span id="hub-garden-caption">Oyna, ağaç dik</span> →</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- TEMİZ MODAL PANELİ (Giriş Yap / Kayıt Ol / Üyelikler / Oyunlarımız) -->
+  <div id="hub-modal" class="hub-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hub-modal-title">
+    <div class="hub-modal-card">
+      <button type="button" class="hub-back-btn" data-back-home>← Ana Ekrana Dön</button>
+      <div class="hub-modal-head">
+        <div>
+          <span id="hub-modal-chip" class="soft-chip soft-chip-blue">Hesap</span>
+          <h2 id="hub-modal-title">Giriş Yap</h2>
+        </div>
+        <button id="hub-modal-close" type="button" class="hub-modal-close-btn" aria-label="Kapat">✕</button>
+      </div>
+
+      <!-- Modal Bölüm 1: Giriş Yap -->
+      <div id="modal-pane-login" class="hub-modal-pane hidden">
+        <div id="auth-login-body" class="calm-modal-stack">
+          <div class="calm-field-wrap">
+            <label class="calm-label" for="login-identifier">E-posta veya telefon</label>
+            <input
+              id="login-identifier"
+              type="text"
+              class="calm-input"
+              placeholder="ornek@gmail.com veya 05XX XXX XX XX"
+              aria-label="E-posta veya telefon numarası"
+              autocomplete="username"
+            />
+            <div id="login-lookup-hint" class="lookup-hint hidden"></div>
+          </div>
+
+
+          <div id="login-pad-host" class="pad-host"></div>
+
+          <label class="remember-pill">
+            <input id="login-remember" type="checkbox" checked />
+            <span>Beni hatırla</span>
+          </label>
+          <div id="login-error" class="calm-alert hidden" role="alert"></div>
+        </div>
+
+        <div id="auth-logged-body" class="calm-modal-stack hidden">
+          <div class="welcome-row">
+            <div class="welcome-greeting">
+              <strong id="welcome-user-name">👋 Hoş geldin</strong>
+              <small id="welcome-user-contact">Kalıcı hesap aktif</small>
+            </div>
+            <span id="logged-ep-badge" class="ep-pill ep-pill-lg">⚡ 0 EP</span>
+          </div>
+          <div class="logged-actions">
+            <a href="/panel" class="pill-btn pill-btn-primary">Fatura &amp; Ev Panosuna Geç →</a>
+            <button id="hub-logout-btn" type="button" class="pill-btn pill-btn-ghost">Çıkış Yap</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Bölüm 2: Kayıt Ol -->
+      <div id="modal-pane-register" class="hub-modal-pane hidden">
+        <div class="calm-modal-stack">
+          <div class="calm-stack">
+            <input
+              id="reg-contact"
+              type="text"
+              class="calm-input"
+              placeholder="E-posta veya telefon numarası"
+              aria-label="E-posta veya telefon numarası"
+              autocomplete="email"
+            />
+            <input
+              id="reg-name"
+              type="text"
+              class="calm-input"
+              placeholder="İsim (İsteğe bağlı)"
+              aria-label="İsim (İsteğe bağlı)"
+              autocomplete="given-name"
+            />
+          </div>
+
+
+          <div id="reg-pad-host" class="pad-host"></div>
+
+          <label class="remember-pill">
+            <input id="reg-remember" type="checkbox" checked />
+            <span>Beni hatırla</span>
+          </label>
+          <div id="reg-error" class="calm-alert hidden" role="alert"></div>
+        </div>
+      </div>
+
+      <button type="button" class="hub-back-wide" data-back-home data-auth-only>← Ana Ekrana Dön</button>
+
+      <!-- Modal Bölüm 3: Ücretli Üyelikler -->
+      <div id="modal-pane-memberships" class="hub-modal-pane hidden">
+        <div class="calm-modal-stack">
+          <div id="active-credits-box" class="active-credits-box hidden"></div>
+
+          <div class="plan-cards">
+            <div class="plan-card">
+              <div class="plan-head">
+                <div>
+                  <strong>Haftalık Plus</strong>
+                  <span class="plan-price">₺ 49,90 / hafta veya 100 EP</span>
+                </div>
+                <span class="soft-chip soft-chip-blue">7 Gün</span>
+              </div>
+              <ul class="plan-benefits">
+                <li>Odalar arası detaylı kaçak &amp; standby tahmini</li>
+                <li>Güneşli Vadi Çiftliği +%20 hasat EP bonusu</li>
+                <li>Özel tarife kıyas &amp; sınırsız senaryo</li>
+              </ul>
+              <div class="plan-actions">
+                <button type="button" class="pill-btn pill-btn-soft" data-demo-buy="weekly">₺ 49,90 ile Al</button>
+                <button type="button" class="pill-btn pill-btn-primary" data-redeem-plan="weekly">100 EP ile Aç</button>
+              </div>
+            </div>
+
+            <div class="plan-card plan-card-pro">
+              <div class="plan-head">
+                <div>
+                  <strong>Aylık Pro</strong>
+                  <span class="plan-price">₺ 149,90 / ay veya 350 EP</span>
+                </div>
+                <span class="soft-chip soft-chip-lavender">30 Gün</span>
+              </div>
+              <ul class="plan-benefits">
+                <li>Tüm Plus özellikleri + akıllı fatura uyarıları</li>
+                <li>Çiftlik &amp; Mikro Bricks özel altın rozetleri</li>
+                <li>Çoklu dönem CSV/JSON otomatik arşiv yedeği</li>
+              </ul>
+              <div class="plan-actions">
+                <button type="button" class="pill-btn pill-btn-soft" data-demo-buy="monthly">₺ 149,90 ile Al</button>
+                <button type="button" class="pill-btn pill-btn-primary" data-redeem-plan="monthly">350 EP ile Aç</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="membership-feedback" class="calm-notice hidden"></div>
+
+          <div class="restore-row">
+            <button id="btn-restore-purchases" type="button" class="pill-btn pill-btn-ghost">↻ Satın Alımları Geri Yükle</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- OYUN OYNATICI KATMANI (Sadece 'Başlat' Tıklanınca Mount Edilir) -->
+  <div id="game-overlay" class="game-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="game-overlay-title">
+    <div id="game-overlay-card" class="game-overlay-card">
+      <div class="game-overlay-head">
+        <div class="overlay-title-group">
+          <span id="game-overlay-badge" class="soft-chip soft-chip-blue">Canlı Oyun</span>
+          <h2 id="game-overlay-title">Oyun</h2>
+        </div>
+        <div class="overlay-head-actions">
+          <span id="overlay-ep-pill" class="ep-pill">⚡ 0 EP</span>
+          <button id="btn-close-game" type="button" class="pill-btn pill-btn-danger">✕ Kapat</button>
+        </div>
+      </div>
+      <div id="hub-game-host" class="hub-game-host"></div>
+    </div>
+  </div>
+
+  <!-- SAKİN TOAST BİLDİRİMİ -->
+  <div id="hub-toast" class="hub-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/games.js"></script>
+  <script src="/static/eco_arcade.js"></script>
+  <script src="/static/auth_pads.js"></script>
+  <script src="/static/hub.js"></script>
+</body>
+</html>

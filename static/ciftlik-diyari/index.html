@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Güneşli Vadi · Çiftlik Diyarı</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hud">
+  <div class="lvl" data-act="openFarm">
+    <div class="star">⭐<b id="lv">1</b></div>
+    <div class="xpb"><i id="xpf"></i><span id="xpt"></span></div>
+  </div>
+  <div class="res coin">🪙 <b id="coins">0</b></div>
+  <div class="res gem">💎 <b id="gems">0</b></div>
+  <div class="res st" id="epChip" title="Uygulama Üyelik Kredisi için Enerji Puanı (EP)">⚡ <b id="epVal">0 EP</b></div>
+  <div class="res st" id="siloR" data-act="storage" data-tab="silo">🌾 <b id="silo"></b></div>
+  <div class="res st" id="barnR" data-act="storage" data-tab="barn">📦 <b id="barn"></b></div>
+  <div class="res ev" id="evChip" data-act="openEvent" title="Aktif Çiftlik Etkinliği">☀️ <b id="evTxt"></b></div>
+  <div class="spacer"></div>
+  <div class="logo-mini">GÜNEŞLİ <span>VADİ</span></div>
+  <button class="hbtn" data-act="zoom" data-d="-1" title="Uzaklaş"><img src="assets/shared-models/resources/icon_small_minus_brown.png" alt="-"></button>
+  <button class="hbtn" data-act="zoom" data-d="1" title="Yakınlaş"><img src="assets/shared-models/resources/icon_small_plus_brown.png" alt="+"></button>
+  <button class="hbtn" data-act="toggleSound" id="sndBtn" title="Ses">🔊</button>
+  <button class="hbtn" data-act="toggleFs" id="fsBtn" title="Tam Ekran">⛶</button>
+</div>
+
+<div id="view"><div id="farm"></div></div>
+
+<div id="night"></div>
+<div id="rain"></div>
+<div id="quest"></div>
+<div id="visitors"></div>
+
+<div id="quickbar">
+  <button id="qbHarvest" class="qbtn" data-act="harvestAll" title="Hazır tarlaların hepsini hasat et [E]">🌾 Topla</button>
+  <button id="qbWater" class="qbtn" data-act="waterAll" title="Büyüyen tüm ekinleri sula, %25 hızlandır [Q]">💧 Sula</button>
+</div>
+
+<div id="modebar"></div>
+<div id="toasts"></div>
+<div id="tip"></div>
+
+<div id="bottom">
+  <button class="bb" data-act="openShop">🛒<small>Mağaza</small></button>
+  <button class="bb" data-act="openOrders">🚚<small>Kamyon</small><span class="badge" id="bOrders"></span></button>
+  <button class="bb" data-act="openBoat">🚢<small>Gemi</small><span class="badge" id="bBoat"></span></button>
+  <button class="bb" data-act="openRoadside">🏪<small>Dükkan</small><span class="badge" id="bShop"></span></button>
+  <button class="bb" data-act="openMarket">📰<small>Pazar</small></button>
+  <button class="bb" data-act="openHelper"><img class="bb-px" src="assets/sliced/fox_farmer.png" alt="Tilki"><small>Tilki Efe</small><span class="badge" id="bHelper"></span></button>
+  <button class="bb" data-act="openWheel">🎡<small>Şans Çarkı</small><span class="badge" id="bWheel"></span></button>
+  <button class="bb" data-act="storage" data-tab="barn"><img class="bb-px" src="assets/shared-models/resources/icon_128.png" alt="Depo"><small>Depo</small></button>
+  <button class="bb" data-act="openAch">🏆<small>Başarım</small><span class="badge" id="bAch"></span></button>
+  <button class="bb" data-act="toggleEdit" id="bEdit">✏️<small>Düzenle</small></button>
+  <button class="bb" data-act="openFarm">🏡<small>Çiftlik</small></button>
+</div>
+
+<div id="modal">
+  <div class="mbox">
+    <div class="mhead">
+      <span id="mtitle"></span>
+      <button class="mclose" data-act="closeModal" title="Kapat"><img src="assets/shared-models/resources/icon_small_no_brown.png" alt="✖"></button>
+    </div>
+    <div id="mbody"></div>
+  </div>
+</div>
+<div id="confetti"></div>
+
+<script src="data.js"></script>
+<script src="iso.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

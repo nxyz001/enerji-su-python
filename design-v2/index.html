@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta name="description" content="Enerji ve su kullanımını daha anlaşılır, sakin ve oyunlaştırılmış bir deneyimle takip et." />
+    <title>döngü — Enerjin, kendi ritminde</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="ambient" aria-hidden="true"></canvas>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#overview" aria-label="Döngü ana sayfa">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>döngü</span>
+        </a>
+        <div class="topbar-right">
+          <button class="icon-button search-toggle" id="search-toggle" aria-label="Faturalarda ara" title="Faturalarda ara">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4.4 4.4"></path></svg>
+          </button>
+          <label class="search-field" id="search-field"><span class="sr-only">Faturalarda ara</span><input id="bill-search" type="search" placeholder="Bir ay ara…" autocomplete="off" /></label>
+          <button class="profile-pill" data-view="profile" aria-label="Deniz'in profili">
+            <span class="online-dot"></span><span class="profile-name">Merhaba, Deniz</span><span class="avatar">D</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard-layout">
+        <nav class="bubble-rail rail-left" aria-label="Ana bölümler">
+          <span class="rail-caption">KEŞFET</span>
+          <button class="nav-bubble is-active" data-view="overview"><span class="bubble-icon icon-home">⌂</span><span>Genel bakış</span></button>
+          <button class="nav-bubble" data-view="consumption"><span class="bubble-icon icon-chart">⌁</span><span>Tüketim</span></button>
+          <button class="nav-bubble" data-view="bills"><span class="bubble-icon icon-bill">◷</span><span>Faturalar</span></button>
+          <button class="nav-bubble" data-view="games"><span class="bubble-icon icon-game">✳</span><span>Mini oyunlar</span></button>
+        </nav>
+
+        <section class="main-column" id="main-content" aria-live="polite">
+          <section class="welcome-card soft-card">
+            <div class="welcome-copy">
+              <span class="eyebrow"><span class="eyebrow-dot"></span> MAYIS 2026 · EVİNİN ÖZETİ</span>
+              <h1>Enerjin,<br /><span>kendi ritminde.</span></h1>
+              <p>Bu ay küçük adımların güzel bir fark yaratıyor.</p>
+              <button class="text-link" data-view="consumption">Aylık özetini gör <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="sun-orb"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <span class="spark spark-one">✦</span><span class="spark spark-two">·</span><span class="spark spark-three">✧</span>
+              <div class="art-caption"><span>bu ay</span><strong>%12 daha az</strong></div>
+            </div>
+            <div class="summary-pills">
+              <div class="summary-pill electric-pill"><span class="summary-icon">ϟ</span><span><small>ELEKTRİK</small><strong>284 <em>kWh</em></strong></span><span class="trend trend-down">↓ %8</span></div>
+              <div class="summary-pill water-pill"><span class="summary-icon">≈</span><span><small>SU</small><strong>8,4 <em>m³</em></strong></span><span class="trend trend-down">↓ %12</span></div>
+            </div>
+          </section>
+
+          <section class="stories-section soft-card" aria-labelledby="stories-title">
+            <div class="section-heading"><div><span class="eyebrow">ZAMAN TÜNELİN</span><h2 id="stories-title">Fatura hikâyelerin</h2></div><button class="text-link" data-view="bills">Tüm aylar <span aria-hidden="true">→</span></button></div>
+            <div class="story-list" id="story-list" aria-label="Geçmiş ay faturaları"></div>
+          </section>
+
+          <section class="chart-card soft-card" id="consumption-card" aria-labelledby="chart-title">
+            <div class="section-heading chart-heading"><div><span class="eyebrow">SANA ÖZEL BİR BAKIŞ</span><h2 id="chart-title">Daha hafif bir iz</h2></div><button class="range-picker" id="range-picker" aria-label="Grafik dönemi">Son 6 ay <span>⌄</span></button></div>
+            <p class="chart-subtitle"><span class="legend-dot"></span> Elektrik tüketimin <span class="chart-unit">· kWh</span></p>
+            <div class="chart-wrap"><div class="y-labels" aria-hidden="true"><span>400</span><span>300</span><span>200</span><span>100</span><span>0</span></div><div class="chart" id="usage-chart" role="img" aria-label="Son altı aylık elektrik tüketim grafiği"></div></div>
+            <div class="chart-footnote"><span class="footnote-icon">✦</span><span>Geçen aya göre <strong>36 kWh daha az</strong> kullandın. Harika gidiyorsun.</span></div>
+          </section>
+        </section>
+
+        <aside class="bubble-rail rail-right" aria-label="Hesabın ve ödüllerin">
+          <span class="rail-caption">SANA ÖZEL</span>
+          <button class="credits-bubble" data-view="credits">
+            <span class="credit-orbit" aria-hidden="true">✦</span><span class="credit-label">ENERJİ PUANIN</span><strong id="credit-total">1.240</strong><span class="credit-progress"><i></i></span><span class="credit-note">Haftalık hedefin %72 tamam</span>
+          </button>
+          <button class="side-bubble game-shortcut" data-view="games"><span class="side-bubble-icon game-icon">✳</span><span class="side-bubble-title">Bir oyun molası?</span><span class="side-bubble-copy">2 dakikada puan kazan</span><span class="bubble-arrow">↗</span></button>
+          <button class="side-bubble plan-shortcut" data-view="plans"><span class="side-bubble-icon plan-icon">◌</span><span class="side-bubble-title">Kredi planın</span><span class="side-bubble-copy">Haftalık · Aylık</span><span class="bubble-arrow">↗</span></button>
+          <button class="side-bubble goals-shortcut" data-view="goals"><span class="side-bubble-icon goal-icon">◎</span><span class="side-bubble-title">Küçük hedefler</span><span class="side-bubble-copy">Bu hafta 2 / 3 tamam</span><span class="bubble-arrow">↗</span></button>
+          <div class="rail-bottom"><span class="tiny-leaf">✿</span><span>Her damla,<br />her watt değerli.</span></div>
+        </aside>
+      </main>
+      <footer class="page-footer"><span>© 2026 döngü</span><span>Yumuşak bir başlangıç, daha bilinçli bir gelecek.</span><button data-view="settings">Ayarlar</button></footer>
+    </div>
+
+    <dialog class="story-dialog" id="story-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" data-close-dialog aria-label="Kapat">×</button>
+      <div class="dialog-story-ring"><span>◉</span></div><span class="eyebrow">FATURA HİKÂYEN</span><h2 id="dialog-title">Mayıs 2026</h2><p id="dialog-description">Bu ayın küçük özeti.</p>
+      <div class="dialog-stats"><div><small>ELEKTRİK</small><strong id="dialog-electric">284 kWh</strong><span id="dialog-electric-cost">₺ 862,40</span></div><div><small>SU</small><strong id="dialog-water">8,4 m³</strong><span id="dialog-water-cost">₺ 246,00</span></div></div>
+      <button class="primary-button" data-close-dialog>Güzel, anladım</button>
+    </dialog>
+    <dialog class="game-dialog" id="game-dialog" aria-labelledby="game-title">
+      <button class="dialog-close" data-close-dialog aria-label="Kapat">×</button>
+      <span class="eyebrow">MİNİ OYUN · +30 PUAN</span><h2 id="game-title">Enerji dedektifi</h2><p class="game-prompt">Evde boştayken enerji tüketmeye devam eden cihazlara ne denir?</p>
+      <div class="game-answers"><button data-answer="wrong">Yedek enerji</button><button data-answer="right">Hayalet tüketim</button><button data-answer="wrong">Gizli tarife</button></div>
+      <div class="game-result" id="game-result" role="status"></div>
+    </dialog>
+    <dialog class="plan-dialog" id="plan-dialog" aria-labelledby="plan-title">
+      <button class="dialog-close" data-close-dialog aria-label="Kapat">×</button>
+      <span class="eyebrow">PUANLARINI KREDİYE DÖNÜŞTÜR</span><h2 id="plan-title">Sana uygun ritmi seç</h2><p class="plan-intro">Örnek puanlarla haftalık ya da aylık kredi planını dene.</p>
+      <div class="plan-options">
+        <button class="plan-option" data-plan="weekly" data-cost="350"><span class="plan-option-icon">◷</span><span><strong>Haftalık</strong><small>Her hafta yenilenir</small></span><b>350 <small>puan</small></b></button>
+        <button class="plan-option is-featured" data-plan="monthly" data-cost="1100"><span class="plan-option-icon">◌</span><span><strong>Aylık</strong><small>Ay boyunca özgürce kullan</small></span><b>1.100 <small>puan</small></b></button>
+      </div>
+      <p class="plan-balance">Mevcut bakiyen: <strong><span id="plan-balance">1.240</span> puan</strong></p>
+      <div class="plan-result" id="plan-result" role="status"></div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>

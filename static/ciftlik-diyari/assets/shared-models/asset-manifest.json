@@ -1,0 +1,17 @@
+{
+  "style": "cozy-topdown-pixel-farm",
+  "characters": ["characters/farmer_fox_npc.png"],
+  "props": ["props/sampler_props.png"],
+  "tiles": ["tiles/sampler_tiles.png"],
+  "resources": [
+    "resources/icon_3190.png", "resources/icon_3080.png", "resources/icon_242.png",
+    "resources/icon_212.png", "resources/icon_158.png", "resources/icon_157.png",
+    "resources/icon_128.png", "resources/icon_126.png", "resources/icon_027.png", "resources/icon_019.png"
+  ],
+  "ui": [
+    "ui/panel_light_brown_02.png", "ui/panel_main_beige_03.png",
+    "ui/inventory_slot_normal_03.png", "ui/button_icon_normal_01.png",
+    "ui/button_icon_hover_01.png", "ui/button_text_normal_02.png",
+    "ui/button_text_hover_02.png", "ui/jump_button_brown_02.png", "ui/fight_button_brown_02.png"
+  ]
+}
